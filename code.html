@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PRERNA | Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#393939",
+                        "surface-container-low": "#1b1b1b",
+                        "primary-fixed-dim": "#454747",
+                        "on-primary": "#1a1c1c",
+                        "primary-fixed": "#5d5f5f",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#e5e2e1",
+                        "secondary": "#c8c6c5",
+                        "on-surface-variant": "#c6c6c6",
+                        "on-tertiary-container": "#000000",
+                        "surface": "#131313",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "primary": "#ffffff",
+                        "on-surface": "#e2e2e2",
+                        "on-primary-container": "#000000",
+                        "primary-container": "#d4d4d4",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-primary": "#5d5f5f",
+                        "on-primary-fixed": "#ffffff",
+                        "tertiary": "#e2e2e2",
+                        "on-secondary": "#1c1b1b",
+                        "secondary-fixed-dim": "#adabaa",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#c8c6c5",
+                        "surface-tint": "#c6c6c7",
+                        "surface-container-highest": "#353535",
+                        "background": "#131313",
+                        "outline": "#919191",
+                        "tertiary-container": "#909191",
+                        "inverse-on-surface": "#303030",
+                        "secondary-container": "#474746",
+                        "on-secondary-fixed-variant": "#3c3b3b",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#e2e2e2",
+                        "on-tertiary-fixed": "#ffffff",
+                        "tertiary-fixed-dim": "#454747",
+                        "surface-variant": "#353535",
+                        "surface-container": "#1f1f1f",
+                        "surface-dim": "#131313",
+                        "outline-variant": "#474747",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary": "#1a1c1c",
+                        "tertiary-fixed": "#5d5f5f",
+                        "on-background": "#e2e2e2"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        body {
+            background-color: #131313;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .hero-text-shadow {
+            text-shadow: 0 0 40px rgba(255,255,255,0.1);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #474747; border-radius: 2px; }
+
+        .reveal-word {
+            display: inline-block;
+            transition: color 0.5s ease;
+        }
+
+        /* Section Entrance Animations */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stacked Cards Interaction */
+        .project-card-stack {
+            position: relative;
+            padding-bottom: 20vh;
+        }
+        .project-card-item {
+            position: sticky;
+            top: 15vh;
+            margin-bottom: 10vh;
+            transform-origin: center top;
+            transition: transform 0.3s ease-out;
+        }
+
+        /* Overlay Menu */
+        #mobile-menu-overlay {
+            clip-path: circle(0% at 95% 5%);
+            transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+            visibility: hidden;
+        }
+        #mobile-menu-overlay.active {
+            clip-path: circle(150% at 95% 5%);
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-white selection:text-black">
+<!-- Loading Screen (Hello Sequence) -->
+<div class="fixed inset-0 z-[100] bg-black flex items-center justify-center pointer-events-none transition-opacity duration-1000" id="loader">
+<div class="font-headline font-bold text-5xl md:text-8xl tracking-tighter text-white flex items-center gap-4">
+<span class="w-4 h-4 rounded-full bg-white inline-block animate-pulse"></span>
+<span id="hello-text">Hello</span>
+</div>
+</div>
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 z-[60] bg-white text-black flex flex-col items-center justify-center p-8" id="mobile-menu-overlay">
+<button class="absolute top-8 right-8 text-black" id="close-menu">
+<span class="material-symbols-outlined text-4xl">close</span>
+</button>
+<div class="flex flex-col gap-8 text-center">
+<a class="font-headline font-black text-6xl tracking-tighter uppercase hover:opacity-50 transition-opacity menu-link" href="#work">Work</a>
+<a class="font-headline font-black text-6xl tracking-tighter uppercase hover:opacity-50 transition-opacity menu-link" href="#about">About</a>
+<a class="font-headline font-black text-6xl tracking-tighter uppercase hover:opacity-50 transition-opacity menu-link" href="#contact">Contact</a>
+</div>
+<div class="mt-20 flex gap-8 font-label text-xs tracking-widest uppercase opacity-60">
+<a href="https://github.com/prernachhabra" rel="noopener" target="_blank">GitHub</a>
+<a href="https://www.linkedin.com/in/prerna-chhabra-32b497271/" rel="noopener" target="_blank">LinkedIn</a>
+</div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/70 backdrop-blur-xl no-border tonal-shift">
+<div class="flex justify-between items-center px-8 py-6 w-full max-w-[1920px] mx-auto">
+<a class="text-xl font-black text-white tracking-tighter font-headline uppercase" href="#">
+                PRERNA
+            </a>
+<!-- Desktop Links -->
+<div class="hidden md:flex gap-12 font-headline font-bold tracking-tighter uppercase text-sm">
+<a class="text-white/50 hover:text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" href="#about">About</a>
+<a class="text-white/50 hover:text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" href="#work">Work</a>
+<a class="text-white/50 hover:text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]" href="#contact">Contact</a>
+</div>
+<button class="text-white focus:outline-none" id="menu-toggle">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="relative z-10 pt-32">
+<!-- Hero Section -->
+<section class="min-h-[90vh] px-8 flex flex-col justify-center items-start max-w-[1920px] mx-auto mb-40">
+<h1 class="font-headline font-extrabold text-[15vw] leading-[0.8] tracking-tighter uppercase mb-12 hero-text-shadow reveal-on-scroll">
+                PRERNA
+            </h1>
+<div class="max-w-4xl reveal-on-scroll">
+<p class="font-headline font-bold text-2xl md:text-4xl tracking-tighter leading-tight mb-8 text-white/40 uppercase">
+                    Web Developer | Electronics Engineer | Robotics Specialist
+                </p>
+<div class="font-headline font-bold text-3xl md:text-6xl tracking-tighter leading-tight flex flex-wrap gap-x-[0.3em]" id="intro-text">
+<!-- Populated by JS for animation -->
+</div>
+</div>
+<div class="mt-20 flex flex-col md:flex-row gap-8 w-full border-t border-outline-variant/20 pt-8 items-start md:items-center reveal-on-scroll">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-sm opacity-50 animate-bounce" data-icon="south">south</span>
+<span class="font-label text-xs tracking-widest uppercase opacity-50">Scroll to explore portfolio</span>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="px-8 max-w-[1920px] mx-auto mb-60 py-40 bg-surface-container-lowest reveal-on-scroll scroll-mt-32" id="about">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+<div class="md:col-span-4">
+<div class="sticky top-32">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-12 block">ABOUT ME</span>
+<h3 class="font-headline font-bold text-2xl tracking-tighter mb-8">TECH STACK</h3>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">React.js</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">Python</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">Power BI</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">SQL</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">C/C++</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">ROS / MoveIt</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">Git</span>
+<span class="px-4 py-2 border border-white/10 rounded-full font-label text-[10px] tracking-widest uppercase text-white/60">Functional Testing</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-8">
+<h2 class="font-headline font-bold text-4xl md:text-7xl tracking-tighter leading-[1.1] mb-20 uppercase">
+                        Bridging the gap between hardware precision and software intelligence.
+                    </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+<div class="space-y-8">
+<p class="text-white/80 text-lg leading-relaxed font-medium">
+                                Engineer at Navitasys India Private Limited (A TDK Group Company), specializing in functional testing and failure analysis.
+                            </p>
+<p class="text-white/60 text-lg leading-relaxed">
+                                Former DRDO CAIR intern focusing on dual-arm robotic manipulation using ROS2 and reinforcement learning.
+                            </p>
+</div>
+<div class="space-y-8">
+<p class="text-white/60 text-lg leading-relaxed">
+                                B.E. Electronics Instrumentation and Control from Thapar Institute of Engineering &amp; Technology with a Minor in Computer Science.
+                            </p>
+<p class="text-white/60 text-lg leading-relaxed">
+                                My approach combines rigorous engineering principles with modern web technologies to create impactful digital and robotic solutions.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section (Stacked Cards) -->
+<section class="px-8 max-w-[1920px] mx-auto mb-60 scroll-mt-32" id="work">
+<div class="mb-40 flex flex-col md:flex-row justify-between items-end gap-12 reveal-on-scroll">
+<h2 class="font-headline font-bold text-6xl md:text-[8rem] tracking-tighter leading-none opacity-20 uppercase">PROJECTS</h2>
+</div>
+<div class="project-card-stack flex flex-col gap-0">
+<!-- Project 1 -->
+<div class="project-card-item w-full">
+<div class="bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5 shadow-2xl p-8 md:p-16">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="w-full md:w-1/2 aspect-[16/9] bg-gradient-to-br from-indigo-900/40 to-black rounded-xl flex items-center justify-center">
+<span class="font-headline font-bold text-white/10 text-[6vw]">ROBOTICS</span>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-4 block">ROS2 / Reinforcement Learning</span>
+<h3 class="font-headline font-bold text-4xl md:text-6xl tracking-tighter mb-8 uppercase">DUAL-ARM MANIPULATION</h3>
+<a class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase border border-white/10 px-8 py-4 rounded-full hover:bg-white hover:text-black transition-all duration-500" href="https://github.com/prernachhabra/Dual-Arm-Manipulation-" rel="noopener" target="_blank">
+                                    VIEW ON GITHUB
+                                    <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="project-card-item w-full">
+<div class="bg-[#222222] rounded-3xl overflow-hidden border border-white/5 shadow-2xl p-8 md:p-16">
+<div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+<div class="w-full md:w-1/2 aspect-[16/9] bg-gradient-to-tr from-rose-950/40 to-black rounded-xl flex items-center justify-center">
+<span class="font-headline font-bold text-white/10 text-[6vw]">AI / ML</span>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-4 block">Healthcare / Machine Learning</span>
+<h3 class="font-headline font-bold text-4xl md:text-6xl tracking-tighter mb-8 uppercase">Breast Cancer Detector</h3>
+<a class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase border border-white/10 px-8 py-4 rounded-full hover:bg-white hover:text-black transition-all duration-500" href="https://github.com/prernachhabra/BreastCancerDetector" rel="noopener" target="_blank">
+                                    SOURCE CODE
+                                    <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="project-card-item w-full">
+<div class="bg-[#1a1a1a] rounded-3xl overflow-hidden border border-white/5 shadow-2xl p-8 md:p-16">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="w-full md:w-1/2 aspect-[16/9] bg-gradient-to-b from-emerald-950/40 to-black rounded-xl flex items-center justify-center">
+<span class="font-headline font-bold text-white/10 text-[6vw]">WEB APP</span>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-4 block">Fullstack Development</span>
+<h3 class="font-headline font-bold text-4xl md:text-6xl tracking-tighter mb-8 uppercase">Movie Rating Site</h3>
+<a class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase border border-white/10 px-8 py-4 rounded-full hover:bg-white hover:text-black transition-all duration-500" href="https://github.com/prernachhabra/Movie-rating-site" rel="noopener" target="_blank">
+                                    VIEW REPOSITORY
+                                    <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="project-card-item w-full">
+<div class="bg-[#222222] rounded-3xl overflow-hidden border border-white/5 shadow-2xl p-8 md:p-16">
+<div class="flex flex-col md:flex-row-reverse gap-12 items-center">
+<div class="w-full md:w-1/2 aspect-[16/9] bg-gradient-to-tl from-sky-950/40 to-black rounded-xl flex items-center justify-center">
+<span class="font-headline font-bold text-white/10 text-[6vw]">VISUALIZER</span>
+</div>
+<div class="w-full md:w-1/2">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-4 block">Algorithms / DSA</span>
+<h3 class="font-headline font-bold text-4xl md:text-6xl tracking-tighter mb-8 uppercase">Sorting Visualizer</h3>
+<a class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase border border-white/10 px-8 py-4 rounded-full hover:bg-white hover:text-black transition-all duration-500" href="https://github.com/prernachhabra/sorting-visualizer" rel="noopener" target="_blank">
+                                    EXPLORE
+                                    <span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact CTA -->
+<section class="px-8 max-w-[1920px] mx-auto mb-60 reveal-on-scroll scroll-mt-32" id="contact">
+<div class="text-center py-60 border-y border-outline-variant/10">
+<span class="font-label text-xs tracking-widest uppercase opacity-40 mb-8 block">Ready to start a project?</span>
+<a class="font-headline font-black text-5xl md:text-[10vw] tracking-tighter uppercase hover:text-white/20 transition-all duration-700 block" href="mailto:prernachhabra2002@gmail.com">
+                    LET'S TALK
+                </a>
+<div class="flex justify-center gap-12 mt-12 font-label text-xs tracking-widest uppercase opacity-60">
+<a class="hover:opacity-100 transition-opacity" href="https://github.com/prernachhabra" rel="noopener" target="_blank">GitHub</a>
+<a class="hover:opacity-100 transition-opacity" href="https://www.linkedin.com/in/prerna-chhabra-32b497271/" rel="noopener" target="_blank">LinkedIn</a>
+<a class="hover:opacity-100 transition-opacity" href="mailto:prernachhabra2002@gmail.com">Email</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] w-full py-20 px-8 reveal-on-scroll">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 w-full max-w-[1920px] mx-auto">
+<div class="flex flex-col gap-4">
+<div class="text-lg font-black text-white font-headline tracking-tighter uppercase">
+                    PRERNA
+                </div>
+<div class="flex gap-6 font-label text-[10px] tracking-widest uppercase text-white/40">
+<a class="hover:text-white transition-colors" href="https://github.com/prernachhabra" rel="noopener" target="_blank">Github</a>
+<a class="hover:text-white transition-colors" href="https://www.linkedin.com/in/prerna-chhabra-32b497271/" rel="noopener" target="_blank">LinkedIn</a>
+<a class="hover:text-white transition-colors" href="mailto:prernachhabra2002@gmail.com">Email</a>
+</div>
+</div>
+<div class="font-['Inter'] text-[0.75rem] tracking-widest uppercase text-white/40">
+                © 2024 PRERNA CHHABRA. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script>
+        // Loading sequence
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const helloText = document.getElementById('hello-text');
+            const words = ["Hello", "नमस्ते", "Bonjour", "Hola", "こんにちは", "Ciao", "PRERNA"];
+            let i = 0;
+
+            const interval = setInterval(() => {
+                if (i < words.length) {
+                    helloText.textContent = words[i];
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                        document.body.style.overflowY = 'auto';
+                        animateIntroText();
+                        initScrollAnimations();
+                    }, 1000);
+                }
+            }, 180);
+
+            document.body.style.overflowY = 'hidden';
+        });
+
+        // Mobile Menu Functionality
+        const menuToggle = document.getElementById('menu-toggle');
+        const menuOverlay = document.getElementById('mobile-menu-overlay');
+        const closeMenu = document.getElementById('close-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        menuToggle.addEventListener('click', () => {
+            menuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function hideMenu() {
+            menuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        closeMenu.addEventListener('click', hideMenu);
+        menuLinks.forEach(link => link.addEventListener('click', hideMenu));
+
+        // Hero Text Animation
+        function animateIntroText() {
+            const container = document.getElementById('intro-text');
+            const text = "Creating intelligent systems and fluid digital experiences for the next generation of industry.";
+            const words = text.split(' ');
+            
+            container.innerHTML = words.map(word => `<span class="reveal-word text-white/5 transition-colors duration-500">${word}</span>`).join('');
+
+            const spans = container.querySelectorAll('.reveal-word');
+            
+            const observer = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting) {
+                    spans.forEach((span, index) => {
+                        setTimeout(() => {
+                            span.style.color = '#ffffff';
+                        }, index * 80);
+                    });
+                }
+            }, { threshold: 0.1 });
+            
+            observer.observe(container);
+
+            window.addEventListener('scroll', () => {
+                const triggerPoint = container.offsetTop - window.innerHeight * 0.7;
+                const progress = (window.scrollY - triggerPoint) / (window.innerHeight * 0.5);
+                
+                spans.forEach((span, index) => {
+                    const threshold = index / spans.length;
+                    if (progress > threshold) {
+                        span.style.color = '#ffffff';
+                    } else if (progress < 0) {
+                        span.style.color = 'rgba(255,255,255,0.05)';
+                    }
+                });
+            });
+        }
+
+        // Entrance animations for sections
+        function initScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal-on-scroll');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            reveals.forEach(reveal => observer.observe(reveal));
+        }
+
+        // Stacked Card Interaction Logic (Scaling)
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.project-card-item');
+            const windowHeight = window.innerHeight;
+
+            cards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const progress = rect.top / windowHeight;
+                
+                // If the card is moving up and being "stacked"
+                if (progress < 0.15 && progress > -1) {
+                    const scale = 1 - (Math.abs(progress - 0.15) * 0.1);
+                    const opacity = 1 - (Math.abs(progress - 0.15) * 0.5);
+                    card.querySelector('div').style.transform = `scale(${Math.max(0.8, scale)})`;
+                    card.querySelector('div').style.opacity = Math.max(0.3, opacity);
+                } else {
+                    card.querySelector('div').style.transform = `scale(1)`;
+                    card.querySelector('div').style.opacity = 1;
+                }
+            });
+        });
+
+        // Smooth scrolling enhancement for same-page anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body></html>
